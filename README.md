@@ -1,21 +1,18 @@
-
-# Emotion Classification for Context-Aware Content Recommendation
+# Emotion Classification for Context-Aware Music Recommendation
 
 ## Project Overview
 
-This project explores a supervised machine learning multiclass text classification pipeline using a labelled natural language processing (NLP) dataset. The aim is to investigate whether text messages can be classified by emotion to support future context-aware content recommendation or AI-generated content.
-
-The project is being developed as part of the Code First Girls Machine Learning course and follows a structured machine learning workflow from data preparation through to model development and evaluation.
+This project explores a supervised machine learning multiclass text classification pipeline using a labelled natural language processing (NLP) dataset. The aim is to investigate whether text messages can be classified by emotion to support future context-aware music recommendation or AI-generated music.
 
 ---
 
 ## Why This Project?
 
-Emoji already let us add a quick feeling to a text message. This project explores whether AI could do something similar with music. The idea (nicknamed "Mumoji") is a messaging feature that picks up on the emotion and key words in a message and suggests a matching song snippet.
+Emoji already let us add a quick feeling to a text message. This project explores whether AI could do something similar with music. The idea (named "mumoji") is a messaging feature that picks up on the emotion and key words in a message and suggests a matching song snippet.
 
 Before building anything like that, it's worth asking a simpler question first: can machine learning actually tell what emotion a message expresses, reliably enough to trust it with something like music recommendation? This project is the first step in answering that, using an existing labelled dataset to test whether emotion classification is accurate enough to be useful, not to invent a new classification method.
 
-Research hypothesis: for an optional recommendation feature like Mumoji, where users can simply ignore an unsuitable suggestion, a lightweight keyword-based approach (TF-IDF with Logistic Regression) may provide sufficiently useful results without the computational cost of more complex contextual models. Because suggestions are optional rather than automatic, the cost of an occasional wrong recommendation is low.
+Research hypothesis: for an optional recommendation feature like mumoji, where users can simply ignore an unsuitable suggestion, a lightweight keyword-based approach (TF-IDF with Logistic Regression) may provide sufficiently useful results without the computational cost of more complex models. Because suggestions are optional rather than automatic, the cost of an occasional wrong recommendation is low.
 
 ---
 
@@ -32,7 +29,9 @@ Research hypothesis: for an optional recommendation feature like Mumoji, where u
 
 ## Dataset
 
-The project uses the dair-ai/emotion dataset from Hugging Face.
+The project uses the dair-ai/emotion dataset from Hugging Face:
+
+[https://huggingface.co/datasets/dair-ai/emotion](https://huggingface.co/datasets/dair-ai/emotion)
 
 The original dataset contains text messages labelled with one of six emotion classes:
 
@@ -45,7 +44,7 @@ The original dataset contains text messages labelled with one of six emotion cla
 |     4 | Fear     |
 |     5 | Surprise |
 
-Note on domain fit: the dataset is Twitter-style short text, which is a reasonable proxy for text messages but not identical in length, tone, or emoji use. This is a known limitation worth keeping in mind when interpreting results.
+Note on domain fit: the dataset is Twitter style short text, which is a reasonable proxy for text messages but not identical in length, tone, or emoji use. This is a known limitation worth keeping in mind when interpreting results.
 
 ---
 
@@ -68,12 +67,13 @@ Completed exploratory analysis including:
 - Random sample inspection
 - Text length analysis
 - Word count analysis
-- Histograms
-- Box plots
-- Scatter plots
+- Count Plot
+- Histogram
+- Box plot
+- Scatter plot
 - Summary statistics
 
-Message length and word count were found to be fairly similar across all six emotions, suggesting these simple numerical features do not separate emotions well on their own. This indicates the actual words and phrases within each message are likely more informative for classification than message length alone, pointing towards TF-IDF as the next step.
+Message length and word count were found to be fairly similar across all 6 emotions, suggesting these simple numerical features do not separate emotions well on their own. This indicates the actual words and phrases within each message are likely more informative for classification than message length alone, pointing towards TF-IDF as the next step.
 
 ### Data Preprocessing
 
@@ -87,12 +87,16 @@ Completed preprocessing including:
   - text_length
   - word_count
 
+## Project Documentation
+
+- Assignment 1 Write-up: `reports/assignment_1_write_up.pdf`
+
 ---
 
 ## Design Considerations
 
 - Recommendations are optional, not automatic. If a suggested song does not fit, the user simply ignores it, which lowers the real-world cost of a misclassification.
-- Not all errors matter equally. Confusing adjacent emotions (e.g. joy and love) is low-stakes, since both might map to similarly toned music. Confusing very different emotions (e.g. anger and fear) would be a more jarring mismatch.
+- Not all errors matter equally. Confusing adjacent emotions (e.g. joy and love) is low-stakes, since both might map to similarly toned music. Confusing very different emotions (e.g. anger and fear) would be a more of a mismatch.
 - Class imbalance is present in the dataset (surprise and love are smaller classes), which may affect reliability for less common emotions.
 - A confidence threshold could be used in a real product, so low-confidence predictions do not trigger an automatic music suggestion.
 
@@ -106,7 +110,9 @@ Completed preprocessing including:
 - Matplotlib
 - Seaborn
 - Jupyter Notebook
-- Scikit-learn (planned for modelling)
+- pyarrow
+- fsspec
+- huggingface_hub
 
 ---
 
@@ -119,13 +125,10 @@ mumoji-emotion-classifier/
 │   ├── processed/
 │
 ├── notebooks/
-│   ├── 01_data_loading.ipynb
-│   ├── 02_eda.ipynb
-│   ├── 03_preprocessing.ipynb
-│   ├── 04_model_training.ipynb
-│   ├── 05_model_evaluation.ipynb
+│   ├── 01_data_preparation.ipynb
 │
 ├── reports/
+|   ├── assignment_1_write_up.pdf
 │
 ├── figures/
 │
@@ -147,6 +150,7 @@ Completed:
 - Dataset exploration
 - Exploratory data analysis
 - Data preprocessing
+- Assignment write-up
 
 Next steps:
 
