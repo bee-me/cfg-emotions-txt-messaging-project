@@ -2,6 +2,7 @@ jupyter
 matplotlib
 numpy
 pandas
-scikit-learn
-scipy
 seaborn
+pyarrow
+fsspec
+huggingface_hub
