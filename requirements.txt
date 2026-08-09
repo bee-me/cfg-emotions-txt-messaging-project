@@ -6,3 +6,5 @@ seaborn
 pyarrow
 fsspec
 huggingface_hub
+scikit-learn
+scipy
